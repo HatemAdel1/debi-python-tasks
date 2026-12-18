@@ -46,13 +46,13 @@ def test_two_sum() -> None:
         sol.twoSum([1, 2, 3], 99)
 
 
-def test_longest_substring() -> None:
-    sol = _load("0003_longest_substring.py").Solution()
-    assert sol.lengthOfLongestSubstring("abcabcbb") == 3
-    assert sol.lengthOfLongestSubstring("bbbbb") == 1
-    assert sol.lengthOfLongestSubstring("pwwkew") == 3
-    assert sol.lengthOfLongestSubstring("") == 0
-    assert sol.lengthOfLongestSubstring("dvdf") == 3
+def test_palindrome_number() -> None:
+    sol = _load("0009_palindrome_number.py").Solution()
+    assert sol.isPalindrome(121) is True
+    assert sol.isPalindrome(-121) is False
+    assert sol.isPalindrome(10) is False
+    assert sol.isPalindrome(0) is True
+    assert sol.isPalindrome(1221) is True
 
 
 def test_valid_parentheses() -> None:
@@ -77,14 +77,12 @@ def test_merge_two_sorted_lists() -> None:
     assert _to_list(sol.mergeTwoLists(None, _build_list(mod.ListNode, [0]))) == [0]
 
 
-def test_max_subarray() -> None:
-    sol = _load("0053_maximum_subarray.py").Solution()
-    assert sol.maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
-    assert sol.maxSubArray([1]) == 1
-    assert sol.maxSubArray([5, 4, -1, 7, 8]) == 23
-    assert sol.maxSubArray([-5, -2, -8]) == -2
-    with pytest.raises(ValueError):
-        sol.maxSubArray([])
+def test_binary_search() -> None:
+    sol = _load("0704_binary_search.py").Solution()
+    assert sol.search([-1, 0, 3, 5, 9, 12], 9) == 4
+    assert sol.search([-1, 0, 3, 5, 9, 12], 2) == -1
+    assert sol.search([5], 5) == 0
+    assert sol.search([], 1) == -1
 
 
 def test_max_profit() -> None:
