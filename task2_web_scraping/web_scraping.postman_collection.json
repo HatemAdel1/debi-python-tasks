@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Task 2 - Web Scraping (Books to Scrape)",
+    "_postman_id": "2c8c9f41-91aa-45be-b62b-111122223333",
+    "description": "Postman Collection for inspecting and scraping https://books.toscrape.com/ using Cheerio parsing and Postman Visualizer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://books.toscrape.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET Homepage",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const $ = cheerio.load(pm.response.text());",
+              "const count = $('article.product_pod').length;",
+              "pm.test('Homepage contains 20 books', function () {",
+              "    pm.expect(count).to.eql(20);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": ["{{base_url}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "2. GET Catalogue Page 1 (Extract & Visualize Books)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const $ = cheerio.load(pm.response.text());",
+              "const books = [];",
+              "$('article.product_pod').each((i, el) => {",
+              "    const title = $(el).find('h3 a').attr('title');",
+              "    const price = $(el).find('p.price_color').text().trim();",
+              "    const availability = $(el).find('p.instock.availability').text().trim();",
+              "    const ratingClass = ($(el).find('p.star-rating').attr('class') || '').replace('star-rating', '').trim();",
+              "    const href = $(el).find('h3 a').attr('href');",
+              "    books.push({ title, price, rating: ratingClass, availability, href });",
+              "});",
+              "pm.test('Parsed 20 book records', function () {",
+              "    pm.expect(books.length).to.eql(20);",
+              "});",
+              "console.log('Scraped books (page 1):', books);",
+              "pm.collectionVariables.set('first_book_href', books[0].href);",
+              "const template = `<table border='1' cellpadding='6' style='border-collapse:collapse;font-family:sans-serif;'><thead><tr><th>#</th><th>Title</th><th>Price</th><th>Rating</th><th>Availability</th></tr></thead><tbody>{{#each books}}<tr><td>{{@index}}</td><td>{{title}}</td><td>{{price}}</td><td>{{rating}}</td><td>{{availability}}</td></tr>{{/each}}</tbody></table>`;",
+              "pm.visualizer.set(template, { books });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/catalogue/page-1.html",
+          "host": ["{{base_url}}"],
+          "path": ["catalogue", "page-1.html"]
+        }
+      }
+    },
+    {
+      "name": "3. GET Catalogue Page 2 (Pagination)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const $ = cheerio.load(pm.response.text());",
+              "pm.test('Page 2 contains 20 books', function () {",
+              "    pm.expect($('article.product_pod').length).to.eql(20);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/catalogue/page-2.html",
+          "host": ["{{base_url}}"],
+          "path": ["catalogue", "page-2.html"]
+        }
+      }
+    },
+    {
+      "name": "4. GET Book Detail Page",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "const $ = cheerio.load(pm.response.text());",
+              "const title = $('div.product_main h1').text().trim();",
+              "const price = $('div.product_main p.price_color').text().trim();",
+              "const upc = $('table.table-striped tr').first().find('td').text().trim();",
+              "console.log({ title, price, upc });",
+              "pm.test('Book title and UPC extracted', function () {",
+              "    pm.expect(title.length).to.be.above(0);",
+              "    pm.expect(upc.length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "text/html"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/catalogue/a-light-in-the-attic_1000/index.html",
+          "host": ["{{base_url}}"],
+          "path": ["catalogue", "a-light-in-the-attic_1000", "index.html"]
+        }
+      }
+    }
+  ]
+}
