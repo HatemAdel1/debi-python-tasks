@@ -9,8 +9,8 @@ Complete solution for all 3 requested tasks:
    - Ready-to-import Postman v2.1 collection (`web_scraping.postman_collection.json`) with `cheerio` parsing tests and Postman HTML Visualizer.
    - Python scraper (`scraper.py`) exporting structured data to `output/books.json` and `output/books.csv` (60 books scraped across 3 pages).
 3. **Task 3 — REST API using Flask (`task3_flask_api/`)**
-   - Full CRUD Flask + SQLite REST API seeded automatically from Task 2's scraped `books.json`.
-   - Filtering, pagination, validation, summary stats (`/api/stats`), JSON error handling, `pytest` tests, and Postman collection (`flask_api.postman_collection.json`).
+   - Simple, beginner-friendly CRUD Flask REST API using an in-memory Python list (no database setup needed).
+   - Supports `GET`, `POST`, `PUT`, and `DELETE` on `/books`, with `pytest` tests and a simple Postman collection (`flask_api.postman_collection.json`).
 
 ## Setup
 

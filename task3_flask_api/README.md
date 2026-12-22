@@ -1,20 +1,17 @@
-# Task 3: Books REST API (Flask + SQLite)
+# Task 3: Simple Books REST API (Flask)
 
-Full CRUD REST API built with Flask and SQLite. On first start, the database automatically seeds from `task2_web_scraping/output/books.json` (falling back to sample books if run standalone).
+A beginner-friendly CRUD REST API built with Flask using a plain Python list to store books in memory (no database setup required).
 
 ## Endpoints
 
 | Method | Path | Description |
 |---|---|---|
-| `GET` | `/` | Service info and endpoint directory |
-| `GET` | `/api/health` | Health check |
-| `GET` | `/api/books` | List books (`search`, `min_rating`, `max_price`, `in_stock`, `limit`, `offset`) |
-| `GET` | `/api/books/<id>` | Get one book by ID |
-| `POST` | `/api/books` | Create a new book |
-| `PUT` | `/api/books/<id>` | Replace a book |
-| `PATCH` | `/api/books/<id>` | Partially update a book |
-| `DELETE` | `/api/books/<id>` | Delete a book |
-| `GET` | `/api/stats` | Total books, stock count, price stats, and rating breakdown |
+| `GET` | `/` | Welcome message |
+| `GET` | `/books` | Get all books |
+| `GET` | `/books/<id>` | Get a single book by ID |
+| `POST` | `/books` | Add a new book |
+| `PUT` | `/books/<id>` | Update an existing book |
+| `DELETE` | `/books/<id>` | Delete a book |
 
 ## Run Locally
 
@@ -22,7 +19,7 @@ Full CRUD REST API built with Flask and SQLite. On first start, the database aut
 python task3_flask_api/app.py
 ```
 
-Server starts at `http://127.0.0.1:5000`. Import `flask_api.postman_collection.json` into Postman to test every endpoint.
+The server starts at `http://127.0.0.1:5000`. You can import `flask_api.postman_collection.json` into Postman to test all 5 CRUD requests.
 
 ## Run Tests
 
